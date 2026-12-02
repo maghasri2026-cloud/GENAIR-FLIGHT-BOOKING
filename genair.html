@@ -1,0 +1,1177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENAIR - Flight Booking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f9f8;
+    color: #172b3a;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    border-bottom: 1px solid #e5eeee;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #176b78;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263c49;
+    margin: 0 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button {
+    background: #176b78;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #10545f;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.page {
+    display: none;
+    padding: 45px 7%;
+    min-height: 75vh;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero h1 span,
+.heading span {
+    color: #176b78;
+}
+
+.hero p {
+    color: #71808b;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.hero img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.search-box,
+.card,
+.form-card,
+.summary-card,
+.ticket {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2eae8;
+    margin-top: 25px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    align-items: end;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #60717b;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5e2;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #172b3a;
+}
+
+input:focus, select:focus {
+    border-color: #176b78;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.heading p {
+    color: #71808b;
+    margin-top: 8px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.destination {
+    height: 200px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: end;
+    padding: 20px;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-shadow: 0 2px 5px #000;
+}
+
+.bali {
+    background-image: url("https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700");
+}
+
+.dubai {
+    background-image: url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700");
+}
+
+.singapore {
+    background-image: url("https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700");
+}
+
+.flight {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #e2eae8;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.flight small {
+    display: block;
+    color: #71808b;
+    margin-top: 5px;
+}
+
+.price {
+    font-size: 20px;
+    color: #176b78;
+    font-weight: bold;
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.seat-map {
+    max-width: 400px;
+    margin: 25px auto;
+    display: grid;
+    gap: 10px;
+}
+
+.seat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 25px repeat(3, 1fr);
+    gap: 8px;
+}
+
+.seat {
+    background: #e6f1ed;
+    color: #176b78;
+    padding: 10px 5px;
+    border: 1px solid #c9ddd4;
+}
+
+.seat.selected {
+    background: #176b78;
+    color: white;
+}
+
+.seat:disabled {
+    background: #dfe4e3;
+    color: #999;
+    border: none;
+}
+
+.aisle {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    padding-top: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #e8eeee;
+    gap: 10px;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: bold;
+    color: #176b78;
+}
+
+.full {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.ticket {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 35px;
+}
+
+.ticket-route {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    padding: 35px 0;
+}
+
+.ticket-route h1 {
+    font-size: 35px;
+    color: #176b78;
+}
+
+.ticket-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    border-top: 1px dashed #bbb;
+    padding-top: 25px;
+}
+
+.ticket-info small {
+    display: block;
+    color: #71808b;
+    margin-bottom: 8px;
+}
+
+footer {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    color: #71808b;
+    font-size: 13px;
+    border-top: 1px solid #e5eeee;
+}
+
+@media(max-width:800px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero,
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .search-grid,
+    .destination-grid,
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .flight {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ticket-info {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    .search-grid,
+    .destination-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 30px 5%;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GENAIR ✈</div>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('flights')">Flights</a>
+        <a onclick="showPage('ticket')">My Trip</a>
+    </nav>
+
+    <button onclick="showPage('flights')">Book Now</button>
+</header>
+
+<!-- PAGE 1: HOME -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div>
+            <p>YOUR JOURNEY STARTS HERE</p>
+
+            <h1>
+                Discover the world.
+                <span>We'll take you there.</span>
+            </h1>
+
+            <p>
+                Explore new destinations, compare flights
+                and enjoy a simple flight booking experience
+                with GENAIR.
+            </p>
+
+            <button onclick="showPage('flights')">
+                Explore Flights →
+            </button>
+        </div>
+
+        <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000"
+        alt="Beautiful tropical beach">
+    </div>
+
+    <div class="search-box">
+        <h2>Where would you like to go?</h2>
+
+        <form id="homeSearch">
+            <div class="search-grid">
+
+                <div>
+                    <label>FROM</label>
+                    <input id="homeFrom" value="Chennai (MAA)" required>
+                </div>
+
+                <div>
+                    <label>TO</label>
+                    <input id="homeTo" placeholder="Destination" required>
+                </div>
+
+                <div>
+                    <label>DEPARTURE DATE</label>
+                    <input id="homeDate" type="date" required>
+                </div>
+
+                <div>
+                    <label>TRAVELLERS</label>
+                    <select id="homeTravellers">
+                        <option>1 Traveller</option>
+                        <option>2 Travellers</option>
+                        <option>3 Travellers</option>
+                        <option>4 Travellers</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <br>
+            <button type="submit">Search Flights →</button>
+        </form>
+    </div>
+
+    <br><br>
+    <h2>Popular Destinations</h2>
+    <br>
+
+    <div class="destination-grid">
+        <div class="destination bali">Bali, Indonesia</div>
+        <div class="destination dubai">Dubai, UAE</div>
+        <div class="destination singapore">Singapore</div>
+    </div>
+
+</section>
+
+<!-- PAGE 2: FLIGHT RESULTS -->
+<section id="flights" class="page">
+
+    <div class="heading">
+        <h1>Find your <span>perfect flight.</span></h1>
+        <p>Compare flights and choose your journey.</p>
+    </div>
+
+    <div class="card">
+        <form id="flightSearch">
+            <div class="search-grid">
+
+                <div>
+                    <label>FROM</label>
+                    <input id="fromCity" value="Chennai (MAA)" required>
+                </div>
+
+                <div>
+                    <label>TO</label>
+                    <input id="toCity" value="Bengaluru (BLR)" required>
+                </div>
+
+                <div>
+                    <label>DATE</label>
+                    <input id="flightDate" type="date" required>
+                </div>
+
+                <div>
+                    <label>TRAVELLERS</label>
+                    <select id="travellers">
+                        <option>1 Traveller</option>
+                        <option>2 Travellers</option>
+                        <option>3 Travellers</option>
+                        <option>4 Travellers</option>
+                    </select>
+                </div>
+
+            </div>
+            <br>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <br>
+    <h2>Available Flights</h2>
+    <p id="routeLabel">Chennai → Bengaluru</p>
+
+    <div id="flightList"></div>
+
+</section>
+
+<!-- PAGE 3: SEAT SELECTION -->
+<section id="seats" class="page">
+
+    <div class="heading">
+        <h1>Select your <span>seat.</span></h1>
+        <p>Choose your preferred seat for the journey.</p>
+    </div>
+
+    <div class="booking-layout">
+
+        <div class="card">
+            <h3>✈ Front of Aircraft</h3>
+            <p>Available seats are green. Occupied seats are grey.</p>
+
+            <div class="seat-map" id="seatMap"></div>
+        </div>
+
+        <div class="summary-card">
+            <h2>Seat Details</h2>
+
+            <div class="summary-row">
+                <span>Selected Seat</span>
+                <strong id="selectedSeat">None</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Seat Fee</span>
+                <strong id="seatFee">₹0</strong>
+            </div>
+
+            <button class="full" id="seatContinue" disabled>
+                Continue →
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- PAGE 4: PASSENGER DETAILS -->
+<section id="passenger" class="page">
+
+    <div class="heading">
+        <h1>Passenger <span>Details.</span></h1>
+        <p>Enter your information below.</p>
+    </div>
+
+    <form id="passengerForm" class="form-card">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>FIRST NAME</label>
+                <input id="firstName" required placeholder="First name">
+            </div>
+
+            <div class="form-group">
+                <label>LAST NAME</label>
+                <input id="lastName" required placeholder="Last name">
+            </div>
+
+            <div class="form-group">
+                <label>EMAIL ADDRESS</label>
+                <input id="email" type="email" required placeholder="Email">
+            </div>
+
+            <div class="form-group">
+                <label>PHONE NUMBER</label>
+                <input id="phone" type="tel"
+                pattern="[0-9]{10}" required placeholder="10 digit number">
+            </div>
+
+        </div>
+
+        <br>
+        <button type="submit">Review Booking →</button>
+
+    </form>
+
+</section>
+
+<!-- PAGE 5: BOOKING SUMMARY -->
+<section id="summary" class="page">
+
+    <div class="heading">
+        <h1>Booking <span>Summary.</span></h1>
+        <p>Review your flight details before confirmation.</p>
+    </div>
+
+    <div class="booking-layout">
+
+        <div class="card">
+            <h2>Journey Details</h2>
+            <div id="reviewDetails"></div>
+
+            <br>
+            <button onclick="showPage('passenger')">
+                Edit Details
+            </button>
+        </div>
+
+        <div class="summary-card">
+            <h2>Fare Breakdown</h2>
+
+            <div class="summary-row">
+                <span>Flight Fare</span>
+                <strong id="fareAmount">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Seat Fee</span>
+                <strong id="fareSeat">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Taxes</span>
+                <strong id="fareTax">₹350</strong>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <strong id="fareTotal">₹0</strong>
+            </div>
+
+            <button class="full" id="confirmBooking">
+                Confirm Demo Booking →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PAGE 6: E-TICKET -->
+<section id="ticket" class="page">
+
+    <div class="heading" style="text-align:center">
+        <h1>Your journey is <span>ready!</span></h1>
+        <p>Your GENAIR demo e-ticket has been created.</p>
+    </div>
+
+    <div class="ticket">
+
+        <h2 style="color:#176b78">GENAIR ✈</h2>
+        <p>DEMO BOOKING CONFIRMED</p>
+
+        <div class="ticket-route">
+
+            <div>
+                <h1 id="ticketFrom">MAA</h1>
+                <p id="ticketFromName">Chennai</p>
+            </div>
+
+            <div>✈ ───────── ✈</div>
+
+            <div>
+                <h1 id="ticketTo">BLR</h1>
+                <p id="ticketToName">Bengaluru</p>
+            </div>
+
+        </div>
+
+        <div class="ticket-info">
+
+            <div>
+                <small>PASSENGER</small>
+                <strong id="ticketPassenger">-</strong>
+            </div>
+
+            <div>
+                <small>FLIGHT</small>
+                <strong id="ticketFlight">-</strong>
+            </div>
+
+            <div>
+                <small>TRAVEL DATE</small>
+                <strong id="ticketDate">-</strong>
+            </div>
+
+            <div>
+                <small>SEAT</small>
+                <strong id="ticketSeat">-</strong>
+            </div>
+
+            <div>
+                <small>BOOKING ID</small>
+                <strong id="bookingId">-</strong>
+            </div>
+
+            <div>
+                <small>TOTAL FARE</small>
+                <strong id="ticketTotal">-</strong>
+            </div>
+
+        </div>
+
+        <br>
+        <hr>
+        <br>
+        <p>Thank you for choosing GENAIR!</p>
+
+        <br>
+        <button onclick="window.print()">Print E-Ticket</button>
+
+    </div>
+
+    <center>
+        <button onclick="showPage('home')">Back to Home</button>
+    </center>
+
+</section>
+
+<footer>
+    <p>© 2026 GENAIR | Front End Technology Project</p>
+</footer>
+
+<script>
+
+// -------------------------------
+// PROJECT DATA
+// -------------------------------
+
+const flights = [
+    {
+        airline: "Air Aurora",
+        code: "AA 204",
+        departure: "08:15",
+        arrival: "09:20",
+        duration: "1h 05m",
+        price: 15000
+    },
+    {
+        airline: "SkyWays",
+        code: "SW 118",
+        departure: "11:40",
+        arrival: "12:50",
+        duration: "1h 10m",
+        price: 25000
+    },
+    {
+        airline: "NorthStar Air",
+        code: "NS 532",
+        departure: "17:25",
+        arrival: "18:40",
+        duration: "1h 15m",
+        price: 32000
+    }
+];
+
+let selectedFlight = 0;
+let selectedSeat = "";
+let passenger = {};
+let totalFare = 0;
+let bookingNumber = "";
+
+// -------------------------------
+// PAGE NAVIGATION
+// -------------------------------
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// -------------------------------
+// SET DATE
+// -------------------------------
+
+const today = new Date();
+const todayString = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("homeDate").min = todayString;
+document.getElementById("flightDate").min = todayString;
+
+document.getElementById("homeDate").value = todayString;
+document.getElementById("flightDate").value = todayString;
+
+// -------------------------------
+// HOME SEARCH
+// -------------------------------
+
+document.getElementById("homeSearch").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("fromCity").value =
+        document.getElementById("homeFrom").value;
+
+    document.getElementById("toCity").value =
+        document.getElementById("homeTo").value;
+
+    document.getElementById("flightDate").value =
+        document.getElementById("homeDate").value;
+
+    document.getElementById("travellers").value =
+        document.getElementById("homeTravellers").value;
+
+    updateRoute();
+    showPage("flights");
+
+});
+
+// -------------------------------
+// FLIGHT SEARCH
+// -------------------------------
+
+document.getElementById("flightSearch").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    updateRoute();
+
+});
+
+function updateRoute() {
+
+    const from = document.getElementById("fromCity").value;
+    const to = document.getElementById("toCity").value;
+
+    document.getElementById("routeLabel").textContent =
+        from + " → " + to;
+
+    displayFlights();
+
+}
+
+// -------------------------------
+// DISPLAY FLIGHTS
+// -------------------------------
+
+function displayFlights() {
+
+    const list = document.getElementById("flightList");
+
+    list.innerHTML = "";
+
+    flights.forEach((flight, index) => {
+
+        const card = document.createElement("div");
+        card.className = "flight";
+
+        card.innerHTML = `
+            <div>
+                <strong>${flight.airline}</strong>
+                <small>${flight.code} · Economy</small>
+            </div>
+
+            <div>
+                <strong>${flight.departure}</strong>
+                <small>Departure</small>
+            </div>
+
+            <div>
+                <strong>${flight.duration}</strong>
+                <small>Non-stop</small>
+            </div>
+
+            <div>
+                <strong>${flight.arrival}</strong>
+                <small>Arrival</small>
+            </div>
+
+            <div>
+                <div class="price">₹${flight.price.toLocaleString("en-IN")}</div>
+                <button onclick="chooseFlight(${index})">Select</button>
+            </div>
+        `;
+
+        list.appendChild(card);
+
+    });
+
+}
+
+function chooseFlight(index) {
+
+    selectedFlight = index;
+    selectedSeat = "";
+
+    document.getElementById("selectedSeat").textContent = "None";
+    document.getElementById("seatFee").textContent = "₹0";
+    document.getElementById("seatContinue").disabled = true;
+
+    createSeatMap();
+
+    showPage("seats");
+
+}
+
+// -------------------------------
+// SEAT SELECTION
+// -------------------------------
+
+function createSeatMap() {
+
+    const seatMap = document.getElementById("seatMap");
+
+    seatMap.innerHTML = "";
+
+    const occupiedSeats = [
+        "1C", "2A", "2F", "3D",
+        "4B", "5E", "6A", "7C"
+    ];
+
+    for (let row = 1; row <= 8; row++) {
+
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "seat-row";
+
+        ["A", "B", "C", "aisle", "D", "E", "F"].forEach(col => {
+
+            if (col === "aisle") {
+
+                const gap = document.createElement("span");
+                gap.className = "aisle";
+                gap.textContent = row;
+
+                rowDiv.appendChild(gap);
+                return;
+
+            }
+
+            const seatName = row + col;
+
+            const seat = document.createElement("button");
+            seat.className = "seat";
+            seat.type = "button";
+            seat.textContent = col;
+
+            if (occupiedSeats.includes(seatName)) {
+
+                seat.disabled = true;
+
+            }
+
+            if (selectedSeat === seatName) {
+                seat.classList.add("selected");
+            }
+
+            seat.addEventListener("click", function() {
+
+                selectedSeat = seatName;
+
+                document.querySelectorAll(".seat").forEach(s => {
+                    s.classList.remove("selected");
+                });
+
+                seat.classList.add("selected");
+
+                document.getElementById("selectedSeat").textContent =
+                    seatName;
+
+                document.getElementById("seatFee").textContent = "₹250";
+
+                document.getElementById("seatContinue").disabled = false;
+
+            });
+
+            rowDiv.appendChild(seat);
+
+        });
+
+        seatMap.appendChild(rowDiv);
+
+    }
+
+}
+
+document.getElementById("seatContinue").addEventListener("click", function() {
+    showPage("passenger");
+});
+
+// -------------------------------
+// PASSENGER DETAILS
+// -------------------------------
+
+document.getElementById("passengerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    passenger = {
+
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim()
+
+    };
+
+    showSummary();
+
+    showPage("summary");
+
+});
+
+// -------------------------------
+// BOOKING SUMMARY
+// -------------------------------
+
+function showSummary() {
+
+    const flight = flights[selectedFlight];
+
+    const tax = 350;
+    const seatFee = selectedSeat ? 250 : 0;
+
+    totalFare = flight.price + tax + seatFee;
+
+    const details = [
+        ["Passenger", passenger.firstName + " " + passenger.lastName],
+        ["Email", passenger.email],
+        ["Phone", passenger.phone],
+        ["Airline", flight.airline],
+        ["Flight Number", flight.code],
+        ["From", document.getElementById("fromCity").value],
+        ["To", document.getElementById("toCity").value],
+        ["Date", document.getElementById("flightDate").value],
+        ["Departure", flight.departure],
+        ["Arrival", flight.arrival],
+        ["Seat", selectedSeat],
+        ["Travellers", document.getElementById("travellers").value]
+    ];
+
+    const review = document.getElementById("reviewDetails");
+
+    review.innerHTML = "";
+
+    details.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "summary-row";
+
+        const label = document.createElement("span");
+        label.textContent = item[0];
+
+        const value = document.createElement("strong");
+        value.textContent = item[1];
+
+        row.append(label, value);
+        review.appendChild(row);
+
+    });
+
+    document.getElementById("fareAmount").textContent =
+        "₹" + flight.price.toLocaleString("en-IN");
+
+    document.getElementById("fareSeat").textContent =
+        "₹" + seatFee;
+
+    document.getElementById("fareTax").textContent =
+        "₹" + tax;
+
+    document.getElementById("fareTotal").textContent =
+        "₹" + totalFare.toLocaleString("en-IN");
+
+}
+
+// -------------------------------
+// CONFIRM BOOKING AND E-TICKET
+// -------------------------------
+
+document.getElementById("confirmBooking").addEventListener("click", function() {
+
+    const flight = flights[selectedFlight];
+
+    bookingNumber = "GEN-" + Math.random()
+        .toString(36).substring(2, 8).toUpperCase();
+
+    const from = document.getElementById("fromCity").value;
+    const to = document.getElementById("toCity").value;
+
+    document.getElementById("ticketFrom").textContent =
+        airportCode(from);
+
+    document.getElementById("ticketTo").textContent =
+        airportCode(to);
+
+    document.getElementById("ticketFromName").textContent =
+        cleanCity(from);
+
+    document.getElementById("ticketToName").textContent =
+        cleanCity(to);
+
+    document.getElementById("ticketPassenger").textContent =
+        passenger.firstName + " " + passenger.lastName;
+
+    document.getElementById("ticketFlight").textContent =
+        flight.code;
+
+    document.getElementById("ticketDate").textContent =
+        document.getElementById("flightDate").value;
+
+    document.getElementById("ticketSeat").textContent =
+        selectedSeat;
+
+    document.getElementById("bookingId").textContent =
+        bookingNumber;
+
+    document.getElementById("ticketTotal").textContent =
+        "₹" + totalFare.toLocaleString("en-IN");
+
+    showPage("ticket");
+
+});
+
+function airportCode(city) {
+
+    const match = city.match(/\(([A-Z]{3})\)/);
+
+    if (match) return match[1];
+
+    return city.substring(0, 3).toUpperCase();
+
+}
+
+function cleanCity(city) {
+
+    return city.replace(/\s*\([A-Z]{3}\)/, "");
+
+}
+
+// -------------------------------
+// START THE WEBSITE
+// -------------------------------
+
+displayFlights();
+
+</script>
+
+</body>
+</html>
